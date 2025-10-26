@@ -1,0 +1,316 @@
+/* ==========================================================================
+   Cyprus Photo — Static One-Pager Styles
+   Simplified: no scroll snapping, no JS reveals, no fixed overlays
+   ========================================================================== */
+
+/* Design tokens */
+:root {
+  /* Colors (Dark default) */
+  --bg: #0e1116;
+  --bg-elev: #151a21;
+  --surface: #1b222b;
+  --text: #e6ecf2;
+  --muted: #a9b4c0;
+  --primary: #59c2ff;
+  --primary-contrast: #09121a;
+  --accent: #ffc857;
+
+  /* Layout */
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 18px;
+  --shadow-1: 0 6px 20px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.16);
+
+  /* Spacing */
+  --space-1: clamp(6px, 0.4vw, 8px);
+  --space-2: clamp(10px, 0.8vw, 14px);
+  --space-3: clamp(16px, 1.2vw, 20px);
+  --space-4: clamp(20px, 1.8vw, 28px);
+  --space-5: clamp(28px, 2.4vw, 40px);
+  --space-6: clamp(40px, 3.4vw, 56px);
+  --space-7: clamp(56px, 4.6vw, 84px);
+
+  /* Typography */
+  --font-sans: ui-sans-serif, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, "Noto Sans", sans-serif;
+  --fs-hero: clamp(2rem, 4vw + 0.6rem, 3.25rem);
+  --fs-h1: clamp(1.6rem, 2.6vw + 0.5rem, 2.2rem);
+  --fs-h2: clamp(1.25rem, 1.8vw + 0.4rem, 1.6rem);
+  --fs-h3: clamp(1.1rem, 1.2vw + 0.2rem, 1.3rem);
+  --fs-body: clamp(1rem, 0.4vw + 0.85rem, 1.075rem);
+  --fs-small: clamp(0.9rem, 0.3vw + 0.75rem, 0.98rem);
+  --leading: 1.6;
+
+  /* Max width */
+  --content-max: min(1120px, 92vw);
+}
+
+/* Light scheme (auto) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f9fc;
+    --bg-elev: #ffffff;
+    --surface: #ffffff;
+    --text: #0e141b;
+    --muted: #4d5b6a;
+    --primary: #0d84ff;
+    --primary-contrast: #ffffff;
+    --accent: #f39c12;
+    --shadow-1: 0 6px 20px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08);
+  }
+}
+
+/* Base reset */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--leading);
+  color: var(--text);
+  background:
+    radial-gradient(70% 70% at 80% 0%, rgba(89,194,255,0.06), transparent 60%) no-repeat,
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection */
+::selection {
+  background: color-mix(in oklab, var(--primary) 28%, transparent);
+  color: var(--text);
+}
+
+/* Links */
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* Focus */
+:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--primary) 70%, white 30%);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Global wrapper (optional) */
+.slides {
+  display: block;
+  width: 100%;
+  /* Standard scrolling (no snap, no JS needed) */
+  overflow: visible;
+}
+
+/* Section (slide) */
+.slide {
+  position: relative;
+  padding: var(--space-6) 0;
+  background: transparent;
+}
+.slide + .slide {
+  border-top: 1px solid color-mix(in oklab, var(--text) 12%, transparent);
+}
+
+/* Inner content container */
+.slide__inner {
+  width: var(--content-max);
+  margin-inline: auto;
+  display: block;
+  padding: 0 var(--space-3);
+}
+
+/* Optional subtle card variant (when desired) */
+.slide--tint-primary .slide__inner,
+.slide--tint-accent .slide__inner {
+  border: 1px solid color-mix(in oklab, var(--primary) 20%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--bg-elev) 90%, transparent);
+  box-shadow: var(--shadow-1);
+  padding: var(--space-5);
+}
+
+/* Header/footer rows */
+.slide__header,
+.slide__footer,
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+/* Eyebrow */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+.eyebrow::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+/* Headings */
+.h-hero {
+  font-size: var(--fs-hero);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.2;
+  margin: 0;
+}
+.h2 { font-size: var(--fs-h2); line-height: 1.25; margin: 0; }
+.h3 { font-size: var(--fs-h3); line-height: 1.3; margin: 0; }
+
+/* Text helpers */
+.lead { color: var(--muted); }
+.muted { color: var(--muted); }
+.measure { max-width: 70ch; }
+
+/* Ensure body copy is visible and spaced */
+p { margin: 0 0 var(--space-2); color: var(--text); }
+li { color: var(--text); }
+
+/* Simple vertical rhythm for stacked blocks */
+.stack > * + * { margin-top: var(--space-3); }
+
+/* Lists */
+ul, ol { margin: 0 0 var(--space-2); padding-left: 1.1em; }
+.icon-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.icon-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 10px;
+}
+.icon-list .icon {
+  width: 18px; height: 18px;
+  margin-top: 4px;
+  border-radius: 4px;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 22%, transparent);
+}
+
+/* Media blocks (images) */
+.media {
+  width: 100%;
+  max-width: 720px;
+  margin: var(--space-4) auto 0;
+  border-radius: var(--radius);
+  overflow: clip;
+  background: var(--surface);
+  border: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+  box-shadow: var(--shadow-1);
+}
+.media img,
+.media picture,
+.media video,
+.media svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* CTA buttons */
+.btn {
+  --btn-bg: var(--primary);
+  --btn-fg: var(--primary-contrast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: clamp(40px, 5vw, 52px);
+  padding: 0 clamp(14px, 3vw, 22px);
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in oklab, var(--btn-bg) 40%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--btn-bg) 96%, white 4%), color-mix(in oklab, var(--btn-bg) 84%, black 16%));
+  color: var(--btn-fg);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 20px color-mix(in oklab, var(--btn-bg) 24%, transparent);
+  transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  text-decoration: none;
+  box-shadow: 0 14px 28px color-mix(in oklab, var(--btn-bg) 28%, transparent);
+}
+.btn:active { transform: translateY(0); }
+.btn--ghost {
+  --btn-bg: color-mix(in oklab, var(--text) 8%, transparent);
+  --btn-fg: var(--text);
+  background: color-mix(in oklab, var(--text) 8%, transparent);
+  border-color: color-mix(in oklab, var(--text) 14%, transparent);
+  box-shadow: none;
+}
+
+/* Horizontal rule */
+.rule {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--text) 18%, transparent), transparent);
+  margin: var(--space-4) 0;
+}
+
+/* Simple grid for wider screens (optional) */
+/* (removed grid columns for static flow) */
+
+/* Utility */
+.text-center { text-align: center; }
+.center { margin-inline: auto; }
+
+/* Reveal class is inert (no JS required) */
+.reveal { }
+
+/* Accessibility: hide visually (screen-reader available) */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Print-friendly */
+@media print {
+  @page { margin: 12mm; }
+  body { background: #fff !important; color: #000 !important; }
+  .slide { break-inside: avoid; page-break-inside: avoid; }
+  .slide + .slide { border-top: 1px solid #ddd; }
+  .slide__inner {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
